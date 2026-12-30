@@ -1,0 +1,26 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "schema": 1,
+  "name": "wire-shelf",
+  "title": "Wire shelf",
+  "description": "One adjustable wire shelf for Blender, that can also be the coil on the back of a fridge.",
+  "version": "1.0.0",
+  "type": "model",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/wire-shelf",
+  "tags": [
+    "appliance",
+    "coil",
+    "fridge",
+    "kitchen",
+    "metal",
+    "modern",
+    "rack",
+    "shelf",
+    "wire"
+  ],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {
+    "tested": "5.3"
+  }
+}
