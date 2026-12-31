@@ -1,26 +1,114 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "wire-shelf",
   "title": "Wire shelf",
   "description": "One adjustable wire shelf for Blender, that can also be the coil on the back of a fridge.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/wire-shelf",
-  "tags": [
-    "appliance",
-    "coil",
-    "fridge",
-    "kitchen",
-    "metal",
-    "modern",
-    "rack",
-    "shelf",
-    "wire"
-  ],
+  "tags": ["appliance", "coil", "fridge", "kitchen", "metal", "modern", "rack", "shelf", "wire"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
+  "blender": {"tested": "5.3"},
+  "presets": [
+    {"id": "shelf-385", "name": "Shelf 385", "offer": {"kind": "node_group", "name": "Wire shelf"}, "settings": {"Seed": 1}},
+    {
+      "id": "shelf-385-with-lip",
+      "name": "Shelf 385 with lip",
+      "offer": {"kind": "node_group", "name": "Wire shelf"},
+      "settings": {"Seed": 2, "Front lip": 0.02}
+    },
+    {
+      "id": "oven-rack-580",
+      "name": "Oven rack 580",
+      "offer": {"kind": "node_group", "name": "Wire shelf"},
+      "settings": {"Seed": 3, "Width": 0.58, "Depth": 0.42, "Wire width": 0.0045, "Frame width": 0.007, "Spacing": 0.03, "Cross bars": 3}
+    },
+    {
+      "id": "coil-420",
+      "name": "Coil 420",
+      "offer": {"kind": "node_group", "name": "Wire shelf"},
+      "settings": {"Seed": 4, "Shape": "Coil", "Width": 0.42, "Depth": 0.46, "Wire width": 0.0015, "Frame width": 0.0048, "Spacing": 0.012}
+    }
+  ],
+  "interface": {
+    "offers": [
+      {
+        "name": "Wire shelf",
+        "kind": "node_group",
+        "file": "Wire shelf.blend",
+        "settings": [
+          {
+            "name": "Shape",
+            "type": "choice",
+            "default": "Shelf",
+            "choices": ["Shelf", "Coil"],
+            "description": "A shelf, or the coil of pipe and wires on the back of a fridge"
+          },
+          {"name": "Width", "type": "number", "unit": "m", "default": 0.385, "min": 0.05, "max": 2.0},
+          {
+            "name": "Depth",
+            "type": "number",
+            "unit": "m",
+            "default": 0.28,
+            "min": 0.05,
+            "max": 2.0,
+            "description": "Front to back, or top to bottom for a coil"
+          },
+          {"name": "Wire width", "type": "number", "unit": "m", "default": 0.003, "min": 0.001, "max": 0.01},
+          {
+            "name": "Frame width",
+            "type": "number",
+            "unit": "m",
+            "default": 0.005,
+            "min": 0.002,
+            "max": 0.02,
+            "description": "The wire round the edge, or the pipe of a coil"
+          },
+          {
+            "name": "Spacing",
+            "type": "number",
+            "unit": "m",
+            "default": 0.02,
+            "min": 0.005,
+            "max": 0.2,
+            "description": "About how far apart the wires are"
+          },
+          {"name": "Cross bars", "type": "integer", "default": 2, "min": 0, "max": 20, "description": "Under a shelf"},
+          {
+            "name": "Pipe spacing",
+            "type": "number",
+            "unit": "m",
+            "default": 0.05,
+            "min": 0.02,
+            "max": 0.3,
+            "description": "Between the runs of pipe in a coil"
+          },
+          {"name": "Corner radius", "type": "number", "unit": "m", "default": 0.015, "min": 0.001, "max": 0.1},
+          {
+            "name": "Front lip",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 0.1,
+            "description": "Turns the front of the shelf down, or up at the back of a coil"
+          },
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000},
+          {"name": "Edge wear", "type": "number", "unit": "factor", "default": 0.3, "min": 0.0, "max": 1.0},
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          }
+        ],
+        "slots": ["Metal"],
+        "attributes": ["UVMap", "wear"]
+      },
+      {"name": "Wire shelf", "kind": "object", "file": "Wire shelf.blend"}
+    ]
   }
 }
